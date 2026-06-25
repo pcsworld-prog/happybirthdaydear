@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Dhanashrii ❤️</title>
+    <!-- Premium Cute Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #fff0f3 0%, #ffccd5 50%, #ffb3c1 100%);
+            color: #2b2d42;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+
+        /* Ambient Floating Hearts Backing */
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .heart {
+            position: absolute;
+            bottom: -100px;
+            font-size: 24px;
+            animation: floatUp 8s cubic-bezier(0.25, 1, 0.5, 1) infinite;
+            filter: drop-shadow(0 4px 8px rgba(255, 75, 110, 0.15));
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(0.5) rotate(0deg); opacity: 0; }
+            15% { opacity: 0.7; }
+            100% { transform: translateY(-120vh) scale(1.2) rotate(360deg); opacity: 0; }
+        }
+
+        /* RUNAWAY GAME SCREEN */
+        #gameScreen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: linear-gradient(135deg, #fff0f3 0%, #ffccd5 100%);
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            transition: background 0.5s ease;
+        }
+
+        #gameScreen h2 {
+            font-size: 3rem;
+            color: #ff4b6e;
+            margin-bottom: 40px;
+        }
+
+        #runawayBtn {
+            background: #ff4b6e;
+            color: white;
+            border: none;
+            padding: 18px 45px;
+            font-size: 1.15rem;
+            font-weight: 600;
+            border-radius: 100px;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(255, 75, 110, 0.3);
+            transition: transform 0.1s ease;
+        }
+
+        /* APPLICATION WRAPPER */
+        .app-container {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* Glassmorphism Cards */
+        .card {
+            background: rgba(255, 255, 255, 0.82);
+            width: 100%;
+            max-width: 550px;
+            padding: 45px 35px;
+            border-radius: 32px;
+            box-shadow: 0 30px 60px rgba(255, 143, 171, 0.2);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            text-align: center;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            animation: cardEnter 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes cardEnter {
+            from { opacity: 0; transform: translateY(40px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .card.active { display: flex; }
+
+        h1 {
+            color: #ff4b6e;
+            font-size: 2.8rem;
+            line-height: 1.2;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #6c757d;
+            font-style: italic;
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Interactive Love Range Bar */
+        .love-slider-container {
+            width: 100%;
+            margin: 15px 0;
+        }
+        .love-slider {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 12px;
+            border-radius: 10px;
+            background: #ffe5ec;
+            outline: none;
+            cursor: pointer;
+        }
+        .love-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: #ff4b6e;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(255, 75, 110, 0.5);
+        }
+
+        /* Surprise Present Box Component */
+        .gift-box {
+            font-size: 7rem;
+            cursor: pointer;
+            transition: transform 0.2s;
+            user-select: none;
+        }
+        .gift-box.shake {
+            animation: shakeWidget 0.5s linear infinite;
+        }
+        @keyframes shakeWidget {
+            0% { transform: rotate(0deg); }
+            20% { transform: rotate(8deg); }
+            40% { transform: rotate(-8deg); }
+            60% { transform: rotate(8deg); }
+            80% { transform: rotate(-8deg); }
+            100% { transform: rotate(0deg); }
+        }
+
+        /* Cake elements */
+        .cake-area {
+            font-size: 7rem;
+            cursor: pointer;
+            user-select: none;
+            transition: transform 0.2s ease;
+        }
+        .cake-area:active { transform: scale(0.92); }
+        .cake-status { font-weight: 600; color: #ff4b6e; }
+
+        /* Reason generator items */
+        .compliment-box {
+            min-height: 80px;
+            font-size: 1.2rem;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            color: #4a4e69;
+            line-height: 1.6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .progress-indicator {
+            font-size: 0.9rem;
+            color: #ff758f;
+            font-weight: 600;
+        }
+
+        /* Custom Handletter Box */
+        .love-letter {
+            text-align: left;
+            line-height: 1.8;
+            font-size: 1.1rem;
+            color: #3d405b;
+        }
+        .love-letter p { margin-bottom: 12px; }
+
+        /* Text Memory Box Styles */
+        .text-memory-box {
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 20px;
+            padding: 25px;
+            width: 100%;
+            text-align: left;
+            border-left: 5px solid #ff4b6e;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+        }
+        .text-memory-box h4 {
+            font-family: 'Playfair Display', serif;
+            color: #ff4b6e;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+        .memory-list {
+            list-style: none;
+        }
+        .memory-list li {
+            margin-bottom: 12px;
+            font-size: 1.05rem;
+            color: #4a4e69;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            line-height: 1.5;
+        }
+
+        /* Action Buttons */
+        .action-btn {
+            background: #ff4b6e;
+            color: white;
+            border: none;
+            padding: 14px 34px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 100px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(255, 75, 110, 0.2);
+        }
+        .action-btn:hover {
+            background: #ff335c;
+            transform: translateY(-2px);
+        }
+
+        .nav-btn-container {
+            width: 100%;
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 5px;
+        }
+
+        .next-page-btn {
+            background: transparent;
+            color: #ff4b6e;
+            border: 2px solid #ff4b6e;
+            padding: 9px 24px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border-radius: 100px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .next-page-btn:hover { background: #ff4b6e; color: white; }
+        .hidden-nav { display: none !important; }
+
+        /* Elegant Signature Footer Watermark */
+        .bottom-signature {
+            font-size: 0.8rem;
+            color: rgba(255, 75, 110, 0.6);
+            margin-top: 15px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            border-top: 1px dashed rgba(255, 75, 110, 0.2);
+            padding-top: 15px;
+            width: 100%;
+        }
+
+        @media (max-width: 600px) {
+            .card { padding: 35px 20px; gap: 15px; }
+            h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Instrumental Romance Audio Track Loop -->
+    <audio id="bgMusic" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="hearts-container" id="heartsContainer"></div>
+
+    <!-- PRE-SCREEN RUNAWAY MINI GAME -->
+    <div id="gameScreen">
+        <h2 id="gameHeading">Welcome to my heart... 💖</h2>
+        <button id="runawayBtn">Next →</button>
+    </div>
+
+    <!-- MAIN CONTEXT APP CANVAS -->
+    <div class="app-container" id="mainContent" style="display:none;">
+
+        <!-- PAGE 1: ROYAL TITLE & LOVE METER SURPRISE -->
+        <div class="card active" id="page1">
+            <span style="font-size: 3rem;">👑</span>
+            <h1>Dhanashrii, Happy Birthday!</h1>
+            <p class="subtitle">Welcome to your personal universe of the internet today.</p>
+            
+            <div class="love-slider-container">
+                <p style="font-size: 0.95rem; margin-bottom: 8px; color: #7d7d7d;">How much do you love me today? 🥺</p>
+                <input type="range" min="0" max="100" value="20" class="love-slider" id="loveSlider" oninput="checkLoveValue(this.value)">
+                <p id="loveStatusText" style="font-weight: 700; color: #ff4b6e; margin-top: 8px;">Slide it up! 💕</p>
+            </div>
+
+            <div class="nav-btn-container hidden-nav" id="page1Nav">
+                <button class="next-page-btn" onclick="goToPage(2)">Unlock Your Gift ➔</button>
+            </div>
+        </div>
+
+        <!-- PAGE 2: UNBOXING THE SURPRISE PRESENT -->
+        <div class="card" id="page2">
+            <h3 id="giftHeading">You have an unopened package! 🎁</h3>
+            <p style="color: #7d7d7d; font-size: 0.95rem;" id="giftSub">Tap the gift box below to pop it open...</p>
+            <div class="gift-box shake" id="mysteryGift" onclick="unwrapPresent()">🎁</div>
+            
+            <div class="nav-btn-container hidden-nav" id="page2Nav">
+                <button class="next-page-btn" onclick="goToPage(3)">Next Surprise ➔</button>
+            </div>
+        </div>
+
+        <!-- PAGE 3: VIRTUAL CANDLE BLOW MODULE -->
+        <div class="card" id="page3">
+            <h3>Make a Wish & Blow the Candles 💫</h3>
+            <div class="cake-area" id="cake" onclick="blowCandles()">🎂</div>
+            <p class="cake-status" id="cakeStatus">Tap your cake to blow out the candles!</p>
+            <div class="nav-btn-container">
+                <button class="next-page-btn" onclick="goToPage(4)">Next Page ➔</button>
+            </div>
+        </div>
+
+        <!-- PAGE 4: COMPLIMENT FACTORY MODULE (Requires 2 clicks minimum) -->
+        <div class="card" id="page4">
+            <h3>Little Reminders ✨</h3>
+            <div class="compliment-box" id="complimentDisplay">Click below to load an important fact about you...</div>
+            <button class="action-btn" onclick="generateReason()">Reveal a Reason</button>
+            <p class="progress-indicator" id="progressLabel">Unlocked: 0/2 reminders</p>
+            
+            <div class="nav-btn-container hidden-nav" id="reasonPageNav">
+                <button class="next-page-btn" onclick="goToPage(5)">Read My Letter ➔</button>
+            </div>
+        </div>
+
+        <!-- PAGE 5: EMOTIONAL LOVE LETTER -->
+        <div class="card" id="page5">
+            <div class="love-letter">
+                <p style="font-family: 'Playfair Display', serif; font-size: 1.35rem; font-weight: bold; color:#ff4b6e; margin-bottom:12px;">Dear Dhanashrii,</p>
+                <p>I wanted to build something completely unique and custom just for you to celebrate another beautiful year of your life. You have an incredible gift of making everything around you brighter, and I cherish all the memories, the laughs, and the quiet moments we share.</p>
+                <p>May this brand new chapter deliver everything you are working toward, endless smiles, and the absolute best of everything. Thank you for simply being you.</p>
+                <p style="font-family: 'Playfair Display', serif; font-style: italic; font-weight: 700; color: #ff4b6e; margin-top: 25px; text-align: right;">— Your Partner</p>
+            </div>
+            <div class="nav-btn-container">
+                <button class="next-page-btn" onclick="goToPage(6)">Open Memory Box ➔</button>
+            </div>
+        </div>
+
+        <!-- PAGE 6: SCRAPBOOK SHORT TEXT MEMORY BOX -->
+        <div class="card" id="page6">
+            <h3>Our Memory Box 📸</h3>
+            
+            <div class="text-memory-box">
+                <h4>Our Precious Snippets ✨</h4>
+                <ul class="memory-list">
+                    <li>✨ <span>The random midnight conversations that seamlessly turned into unforgettable inside jokes.</span></li>
+                    <li>🌍 <span>Every time we laughed uncontrollably until our stomachs hurt over absolutely nothing.</span></li>
+                    <li>❤️ <span>The simple comfort of knowing we always have each other's backs, no matter what happens next.</span></li>
+                </ul>
+            </div>
+            
+            <p style="font-style: italic; color: #6c757d; font-family: 'Playfair Display', serif; font-size: 1rem; margin-top: 5px;">Here's to making infinitely more beautiful pages in our story!</p>
+            
+            <!-- Official Clean Signature Watermark sitting securely at the very end -->
+            <div class="bottom-signature">Designed and developed by Piyush 💻🚀</div>
+        </div>
+
+    </div>
+
+    <script>
+        const music = document.getElementById('bgMusic');
+        const runawayBtn = document.getElementById('runawayBtn');
+        const gameHeading = document.getElementById('gameHeading');
+        const gameScreen = document.getElementById('gameScreen');
+        
+        let jumpCount = 0;
+        const maxJumps = 3;
+        let clickReasonCount = 0;
+
+        // CHASE MINI GAME IMPLEMENTATION
+        function escapeButton() {
+            if (jumpCount < maxJumps) {
+                const padding = 120; 
+                const randomX = Math.random() * (window.innerWidth - runawayBtn.offsetWidth - padding) + (padding / 2);
+                const randomY = Math.random() * (window.innerHeight - runawayBtn.offsetHeight - padding) + (padding / 2);
+                
+                runawayBtn.style.position = 'absolute';
+                runawayBtn.style.left = randomX + 'px';
+                runawayBtn.style.top = randomY + 'px';
+                
+                jumpCount++;
+                if(jumpCount === 1) gameScreen.style.background = "linear-gradient(135deg, #fff0f3 0%, #ffb3c1 100%)";
+                if(jumpCount === 2) gameScreen.style.background = "linear-gradient(135deg, #fff0f3 0%, #ff8fa3 100%)";
+
+                if (jumpCount === maxJumps) {
+                    setTimeout(() => { gameHeading.innerHTML = "Gotcha! 😉 Tap Next one last time."; }, 150);
+                }
+            }
+        }
+
+        runawayBtn.addEventListener('mouseenter', () => { if (jumpCount < maxJumps) escapeButton(); });
+        runawayBtn.addEventListener('touchstart', (e) => { if (jumpCount < maxJumps) { e.preventDefault(); escapeButton(); } });
+
+        runawayBtn.addEventListener('click', function() {
+            if (jumpCount >= maxJumps) {
+                music.play().catch(e => console.log("Audio live."));
+                gameHeading.innerHTML = "Congrats beautiful, you cracked it! 🎉<br><span style='font-size:1.4rem; font-family:\"Plus Jakarta Sans\"; font-weight:400; color:#4a4a4a; display:block; margin-top:15px;'>Now here is a surprise for you...</span>";
+                runawayBtn.style.display = 'none';
+
+                setTimeout(() => {
+                    gameScreen.style.transition = 'opacity 1s ease';
+                    gameScreen.style.opacity = '0';
+                    document.getElementById('mainContent').style.display = 'flex';
+                    setTimeout(() => { gameScreen.style.display = 'none'; }, 1000);
+                }, 2200);
+            }
+        });
+
+        // LOVE BAR TRACKER (Page 1)
+        function checkLoveValue(val) {
+            const statusText = document.getElementById('loveStatusText');
+            if (val < 50) { statusText.innerHTML = "Keep sliding right! 👀"; }
+            else if (val < 95) { statusText.innerHTML = "More! More! 🥰"; }
+            else {
+                statusText.innerHTML = "YES! Infinite love achieved! ❤️✨";
+                document.getElementById('page1Nav').classList.remove('hidden-nav');
+                for (let i = 0; i < 20; i++) { setTimeout(() => generateBackdropItem('💖'), i * 60); }
+            }
+        }
+
+        // PRESENT UNWRAPPING MECHANISM (Page 2)
+        function unwrapPresent() {
+            const gift = document.getElementById('mysteryGift');
+            gift.classList.remove('shake');
+            gift.innerHTML = '✨💥✨';
+            document.getElementById('giftHeading').innerHTML = "Surprise package opened! 🎉";
+            
+            for(let i=0; i<25; i++) { setTimeout(createSpecialElement, i * 60); }
+
+            setTimeout(() => {
+                gift.style.transform = "scale(1.2)";
+                gift.innerHTML = '🍰';
+                document.getElementById('giftSub').innerHTML = "Look! You discovered your birthday cake!";
+                document.getElementById('page2Nav').classList.remove('hidden-nav');
+            }, 1000);
+        }
+
+        // ROUTER MANAGER
+        function goToPage(pageNumber) {
+            const cards = document.querySelectorAll('.card');
+            cards.forEach(card => card.classList.remove('active'));
+            document.getElementById('page' + pageNumber).classList.add('active');
+        }
+
+        // CANDLE REMOVAL MODULE (Page 3)
+        let isBlown = false;
+        function blowCandles() {
+            const cakeElement = document.getElementById('cake');
+            const statusElement = document.getElementById('cakeStatus');
+            if (!isBlown) {
+                cakeElement.innerHTML = '🎂✨';
+                statusElement.innerHTML = "✨ Wish granted! Happy Birthday, Dhanashrii! 🎉";
+                isBlown = true;
+                for(let i=0; i<30; i++) { setTimeout(createSpecialElement, i * 70); }
+            }
+        }
+
+        // MOTIVATIONAL TEXT CONSOLE (Page 4)
+        const reasons = [
+            "Your beautiful smile can effortlessly brighten up my entire day. 😊",
+            "The kind and gentle way you look out for the people you love. ❤️",
+            "Your infectious laugh—it's truly my favorite sound in the world.",
+            "You are remarkably strong, brilliant, and completely unique.",
+            "Simply sitting right next to you makes any ordinary day feel perfect. ✨",
+            "Your determination and how passionately you chase after your dreams."
+        ];
+        let lastIndex = -1;
+
+        function generateReason() {
+            let randomIndex;
+            do { randomIndex = Math.floor(Math.random() * reasons.length); } while (randomIndex === lastIndex);
+            
+            lastIndex = randomIndex;
+            document.getElementById('complimentDisplay').innerText = reasons[randomIndex];
+
+            clickReasonCount++;
+            const needed = Math.min(clickReasonCount, 2);
+            document.getElementById('progressLabel').innerText = `Unlocked: ${needed}/2 reminders`;
+
+            if (clickReasonCount >= 2) {
+                document.getElementById('reasonPageNav').classList.remove('hidden-nav');
+            }
+        }
+
+        // GENERATIVE DECORATIVE EMOTICONS ENGINE
+        function generateBackdropItem(symbol = '❤️') {
+            const container = document.getElementById('heartsContainer');
+            const element = document.createElement('div');
+            element.classList.add('heart');
+            element.innerHTML = symbol;
+            
+            element.style.left = Math.random() * 100 + 'vw';
+            element.style.fontSize = Math.random() * 20 + 16 + 'px';
+            element.style.animationDuration = Math.random() * 3 + 5 + 's';
+            element.style.opacity = Math.random() * 0.5 + 0.4;
+
+            container.appendChild(element);
+            setTimeout(() => { element.remove(); }, 8000);
+        }
+
+        function createSpecialElement() {
+            const items = ['✨', '🎉', '💖', '🎈', '🌸'];
+            const randomItem = items[Math.floor(Math.random() * items.length)];
+            generateBackdropItem(randomItem);
+        }
+
+        setInterval(() => generateBackdropItem('❤️'), 500);
+    </script>
+</body>
+</html>
